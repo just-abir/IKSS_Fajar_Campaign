@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   Trophy,
   BookOpen,
-  ShieldCheck,
   ArrowRight,
   Sparkles,
 } from 'lucide-react';
@@ -15,6 +14,7 @@ import { getCurrentUser } from '@/lib/auth';
 import { getCampaignStatus, getOrCreateCampaign, getTodayDateString } from '@/lib/campaign';
 import { SALAH_ACTIVITIES, OTHER_ACTIVITIES } from '@/lib/constants';
 import ScrollReveal from '@/components/ScrollReveal';
+import CampaignRulesSection from '@/components/CampaignRulesSection';
 
 async function LandingContent() {
   await connection();
@@ -261,23 +261,7 @@ async function LandingContent() {
       {/* Rules & Guidelines */}
       <section className="max-w-6xl mx-auto px-4 py-14 sm:py-16 w-full">
         <ScrollReveal direction="up" delay={100}>
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
-          <div className="flex items-center gap-2.5 mb-5">
-            <ShieldCheck className="w-6 h-6 text-emerald-600" />
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-              Campaign Rules &amp; Guidelines
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-600 leading-relaxed">
-            <RuleItem number="1" text="Daily Salah earns 2 points with Jamaat or 1 point without Jamaat; other activities earn 1 point (maximum 12 points per day)." />
-            <RuleItem number="2" text="You can update or toggle today's checklist anytime during the day." />
-            <RuleItem number="3" text="Previous days' records remain saved and cannot be edited retroactively." />
-            <RuleItem number="4" text="Activities can only be logged while the campaign is active between start and end dates." />
-            <RuleItem number="5" text="Leaderboard rankings update automatically; participants with equal points share the same rank." />
-            <RuleItem number="6" text="Be honest and sincere—the goal is personal growth and pleasing Allah." />
-          </div>
-        </div>
+          <CampaignRulesSection campaignTitle={campaign.title} />
         </ScrollReveal>
       </section>
 
@@ -313,17 +297,6 @@ function ObjectiveCard({ icon, title, description }) {
       </div>
       <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
       <p className="text-sm text-slate-500 leading-relaxed">{description}</p>
-    </div>
-  );
-}
-
-function RuleItem({ number, text }) {
-  return (
-    <div className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-      <span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-        {number}
-      </span>
-      <p>{text}</p>
     </div>
   );
 }
